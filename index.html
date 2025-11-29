@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Francisco | Retrospectiva Artística</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a71c89be62.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --water-green: #4C7C7C;
+            --petrol-blue: #1C3E5A;
+            --peach: #FDBA74;
+            --off-white: #FBF7F0; /* Textura de papel artístico */
+            --dark-text: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white);
+            color: var(--dark-text);
+            /* Textura de papel artístico (simulado com pattern) */
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23EDEAE4' fill-opacity='0.5'%3E%3Cpath d='M96 0h4v100h-4zM0 96h100v4H0z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .container-main {
+            transition: opacity 0.7s ease-in-out;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        .intro-bg {
+            background-color: var(--off-white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        /* Cards com cantos irregulares, como recortes (simulado com shadow/border) */
+        .sketch-card {
+            background-color: white;
+            border: 1px solid var(--water-green);
+            box-shadow: 4px 4px 0 0 var(--peach);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .sketch-card:hover {
+            box-shadow: 6px 6px 0 0 var(--peach);
+            transform: translateY(-2px);
+        }
+        /* Efeito de pincel passando (simulado com cor de fundo na troca) */
+        .brush-transition:hover {
+            background-color: var(--water-green);
+            color: white;
+        }
+        /* Títulos com sublinhado de marca-texto */
+        .marker-underline {
+            display: inline-block;
+            position: relative;
+        }
+        .marker-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 5px; /* Ajusta a posição vertical */
+            width: 100%;
+            height: 10px; /* Espessura da marcação */
+            background-color: var(--peach);
+            opacity: 0.6;
+            z-index: -1;
+            transform: skew(-5deg); /* Leve inclinação para dar o toque manual */
+        }
+        /* Molduras de fotos de caderno (simulado com borda pontilhada) */
+        .notebook-frame {
+            border: 2px dashed var(--water-green);
+            padding: 8px;
+            background-color: #FEFEFE;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Estrutura de Conteúdo - João Francisco -->
+<script>
+    // Conteúdo e lógica do João Francisco
+    const joaoContent = {
+        dialogues: [
+            "Oi! Se você chegou aqui, é porque marcou muito meu ano nesses meses.",
+            "Juntei alguns momentos que, mesmo simples, foram especiais.",
+            "Fiz tudo com cuidado, combinando com seu jeito tranquilo e criativo.",
+            "Obrigado por cada conversa.",
+            "Pode continuar quando quiser."
+        ],
+        tags: ["criativo", "gentileza", "quieto", "artista", "inteligente", "perceptivo"],
+        timeline: [
+            { title: "Esboço Inicial", text: "O momento em que a jornada começou, de forma atenta e quieta." },
+            { title: "Traço Firme", text: "O dia que sua inteligência se destacou em uma conversa." },
+            { title: "Cores Suaves", text: "Momento de risada inesperada e leveza." },
+            { title: "Desenho Completo", text: "Um momento de inspiração mútua, marcante e gentil." },
+            { title: "Nova Tela", text: "O agora. A tela está pronta para receber mais arte e conversas." }
+        ],
+        moments: [
+            { icon: "fas fa-pen-nib", text: "Seu olhar atento e muito perceptivo." },
+            { icon: "fas fa-lightbulb", text: "Aquele humor sutil que aparece do nada e é excelente." },
+            { icon: "fas fa-leaf", text: "A calma que você transmite em qualquer situação." },
+            { icon: "fas fa-pencil", text: "Seu talento criativo que inspira sem forçar." },
+            { icon: "fas fa-brain", text: "A inteligência que você aplica em cada análise." },
+            { icon: "fas fa-book-open", text: "Sua forma de pensar que transforma o simples em algo profundo." }
+        ],
+        brought: ["Calma.", "Um jeito novo de ver a vida.", "Silêncio que fala muito."],
+        learned: ["O valor do cuidado nos detalhes.", "Que a criatividade mora na tranquilidade.", "A força da gentileza constante."],
+        top5: ["Inteligência Brilhante", "Gentileza Rara", "Talento Artístico", "Humor Leve", "Tranquilidade Marcante"]
+    };
+
+    let currentDialogue = 0;
+    let isLastDialogue = false;
+
+    // Função para avançar o diálogo na tela de introdução
+    function nextDialogue() {
+        const dialogueText = document.getElementById('dialogue-text');
+        const nextButton = document.getElementById('next-button');
+
+        if (currentDialogue < joaoContent.dialogues.length) {
+            dialogueText.textContent = joaoContent.dialogues[currentDialogue];
+            currentDialogue++;
+        }
+
+        if (currentDialogue === joaoContent.dialogues.length) {
+            nextButton.textContent = "Abrir Sketchbook";
+            isLastDialogue = true;
+        }
+    }
+
+    // Função para renderizar as listas de conteúdo estático (A CORREÇÃO)
+    function renderStaticContent() {
+        // 1. Tags
+        const tagsHtml = joaoContent.tags.map(tag => 
+            `<span class="bg-water-green/50 text-dark-text text-xs font-semibold px-3 py-1 rounded-full shadow-md">${tag}</span>`
+        ).join('');
+        document.getElementById('tags-list').innerHTML = tagsHtml;
+
+        // 2. Moments
+        const momentsHtml = joaoContent.moments.map(moment => `
+            <div class="sketch-card p-4 flex items-start space-x-4">
+                <i class="${moment.icon} text-2xl text-peach mt-1"></i>
+                <p class="text-dark-text">${moment.text}</p>
+            </div>
+        `).join('');
+        document.getElementById('moments-list').innerHTML = momentsHtml;
+
+        // 3. Brought
+        const broughtHtml = joaoContent.brought.map(item => 
+            `<li class="text-dark-text flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-3"></i> ${item}</li>`
+        ).join('');
+        document.getElementById('brought-list').innerHTML = broughtHtml;
+
+        // 4. Learned
+        const learnedHtml = joaoContent.learned.map(item => 
+            `<li class="text-dark-text flex items-start"><i class="fas fa-feather-pointed text-peach mt-1 mr-3"></i> ${item}</li>`
+        ).join('');
+        document.getElementById('learned-list').innerHTML = learnedHtml;
+
+        // 5. Top 5
+        const top5Html = joaoContent.top5.map((char, index) => 
+            `<li class="text-lg"><span class="font-bold text-water-green mr-2">${index + 1}.</span> ${char}</li>`
+        ).join('');
+        document.getElementById('top5-list').innerHTML = top5Html;
+        
+        // 6. Timeline
+        const timelineHtml = joaoContent.timeline.map((point, index) => `
+            <div class="mb-8 flex items-start relative">
+                <!-- Ponto da timeline -->
+                <div class="absolute -left-0.5 mt-2.5 w-3 h-3 bg-petrol-blue rounded-full z-10"></div>
+                <div class="ml-8 p-4 w-full bg-peach/70 text-dark-text rounded-lg shadow-lg border border-water-green transform rotate-1 transition hover:rotate-0 hover:scale-[1.02]">
+                    <h3 class="text-xl font-semibold text-petrol-blue">${point.title}</h3>
+                    <p class="text-dark-text text-sm mt-1">${point.text}</p>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('timeline-list').innerHTML = timelineHtml;
+    }
+
+
+    // Função para iniciar o site principal
+    function startMainSite() {
+        if (!isLastDialogue) {
+            nextDialogue();
+            return;
+        }
+
+        const introScreen = document.getElementById('intro-screen');
+        const mainContainer = document.getElementById('main-container');
+
+        // Efeito de fade-out do personagem e tela (efeito de pincel/aquarela)
+        introScreen.classList.add('fade-out');
+
+        // Espera a animação de fade-out e remove a tela
+        setTimeout(() => {
+            introScreen.remove();
+            renderStaticContent(); // Chama a renderização do conteúdo estático
+            mainContainer.style.opacity = '1';
+        }, 700);
+    }
+
+    // Inicializa o primeiro diálogo
+    window.onload = () => {
+        document.getElementById('main-container').style.opacity = '0';
+        nextDialogue();
+    };
+
+    // Botão com animação de “botões desenhados”
+    function handleButtonClick(event) {
+        event.currentTarget.classList.add('scale-95');
+        setTimeout(() => {
+            event.currentTarget.classList.remove('scale-95');
+        }, 150);
+        // Lógica de navegação ou ação do botão deve vir aqui, se houver
+    }
+
+    // FUNÇÕES PARA O MODAL (CORREÇÃO DO ALERT)
+    function showSecretMessage() {
+        const modal = document.getElementById('secret-modal');
+        const overlay = document.getElementById('secret-overlay');
+        modal.classList.remove('hidden');
+        overlay.classList.remove('hidden');
+    }
+
+    function closeSecretMessage() {
+        const modal = document.getElementById('secret-modal');
+        const overlay = document.getElementById('secret-overlay');
+        modal.classList.add('hidden');
+        overlay.classList.add('hidden');
+    }
+</script>
+
+<!-- TELA DE INTRODUÇÃO -->
+<div id="intro-screen" class="intro-bg">
+    <div class="flex flex-col items-center justify-center p-8 text-center max-w-sm w-full">
+        <!-- Personagem de Abertura (Lápis e Pincel - Tímido mas simpático) -->
+        <div id="character-avatar" class="transition-opacity duration-500 mb-6 p-4">
+            <i class="fas fa-palette text-7xl text-petrol-blue mb-2 transform rotate-6"></i>
+            <i class="fas fa-pencil text-5xl text-peach absolute -mt-16 ml-8"></i>
+        </div>
+
+        <!-- Balão de Fala -->
+        <div class="bg-white p-5 rounded-lg shadow-lg border-2 border-water-green mb-8 w-full">
+            <p id="dialogue-text" class="text-dark-text text-lg font-medium"></p>
+        </div>
+
+        <!-- Botão "Próximo" -->
+        <button id="next-button" onclick="startMainSite(event)"
+            class="bg-petrol-blue hover:bg-water-green text-off-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform"
+            onmousedown="handleButtonClick(event)">
+            Próximo
+        </button>
+    </div>
+</div>
+
+<!-- PÁGINA PRINCIPAL (Começa oculta) -->
+<div id="main-container" class="container-main min-h-screen pt-12 opacity-0">
+    <main class="max-w-4xl mx-auto px-4">
+
+        <!-- A) Cabeçalho - Sketchbook -->
+        <header class="bg-white p-8 rounded-lg shadow-2xl mb-12 border-b-4 border-water-green">
+            <h1 class="text-6xl font-extrabold text-petrol-blue tracking-tight">JOÃO FRANCISCO</h1>
+            <p class="text-xl font-light text-dark-text mt-2 border-b border-gray-300 pb-4">"Seu jeito observa, entende e transforma."</p>
+            <p class="text-sm text-gray-500 mt-4">Retrospectiva do nosso espelho – últimos 6 meses</p>
+        </header>
+
+        <nav class="flex justify-center flex-wrap gap-2 mb-10">
+            <a href="#quem" class="bg-water-green/20 text-water-green font-semibold py-2 px-4 rounded-full text-sm hover:bg-water-green hover:text-white transition duration-300 brush-transition transform" onmousedown="handleButtonClick(event)">Quem Você Foi</a>
+            <a href="#momentos" class="bg-petrol-blue/20 text-petrol-blue font-semibold py-2 px-4 rounded-full text-sm hover:bg-petrol-blue hover:text-white transition duration-300 brush-transition transform" onmousedown="handleButtonClick(event)">Momentos</a>
+            <a href="#retrospectiva" class="bg-peach/20 text-peach font-semibold py-2 px-4 rounded-full text-sm hover:bg-peach hover:text-white transition duration-300 brush-transition transform" onmousedown="handleButtonClick(event)">Linha do Tempo</a>
+            <a href="#mensagem" class="bg-water-green/20 text-water-green font-semibold py-2 px-4 rounded-full text-sm hover:bg-water-green hover:text-white transition duration-300 brush-transition transform" onmousedown="handleButtonClick(event)">Mensagem</a>
+        </nav>
+
+
+        <!-- B) Seção 1 — “Quem você foi nesses meses” -->
+        <section id="quem" class="mb-16 p-6 sketch-card rounded-lg">
+            <h2 class="text-3xl font-bold text-petrol-blue mb-6 border-b border-gray-300 pb-2">
+                <span class="marker-underline">Quem você foi nesses meses</span>
+            </h2>
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="flex-shrink-0 notebook-frame p-2">
+                    <i class="fas fa-address-card text-7xl text-peach"></i>
+                </div>
+                <div>
+                    <p class="text-lg mb-4 text-dark-text">
+                        Quieto, atento e muito perceptivo. Sempre dá para ver que sua mente funciona de um jeito único, transformando o que observa em algo criativo.
+                    </p>
+                    <div id="tags-list" class="flex flex-wrap gap-2">
+                        <!-- Tags serão inseridas aqui pelo JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C) Seção 2 — “Momentos marcantes” -->
+        <section id="momentos" class="mb-16">
+            <h2 class="text-3xl font-bold text-dark-text mb-6 text-center">Momentos Marcantes</h2>
+            <div id="moments-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Moments Cards serão inseridos aqui pelo JS -->
+            </div>
+        </section>
+
+        <!-- D) Seção 3 — “Coisas que marcaram você no espelho” -->
+        <section id="marcaram" class="mb-16 bg-off-white p-8 rounded-lg border-t-4 border-petrol-blue">
+            <h2 class="text-3xl font-bold text-dark-text mb-8 text-center">
+                <span class="marker-underline">Coisas que marcaram no nosso espelho</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- O que você trouxe -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-water-green mb-4 flex items-center">
+                        <i class="fas fa-fill-drip mr-2"></i> Você trouxe
+                    </h3>
+                    <ul id="brought-list" class="space-y-3">
+                        <!-- Brought items serão inseridos aqui pelo JS -->
+                    </ul>
+                </div>
+
+                <!-- O que eu aprendi -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-petrol-blue mb-4 flex items-center">
+                        <i class="fas fa-brush mr-2"></i> Eu aprendi
+                    </h3>
+                    <ul id="learned-list" class="space-y-3">
+                        <!-- Learned items serão inseridos aqui pelo JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- E) Seção 4 — “Top 5 características mais fortes” -->
+        <section id="top5" class="mb-16">
+            <h2 class="text-3xl font-bold text-dark-text mb-6 text-center">Top 5 Características Mais Fortes</h2>
+            <div class="sketch-card p-6 shadow-lg">
+                <ol id="top5-list" class="space-y-3 list-decimal list-inside text-dark-text">
+                    <!-- Top 5 items serão inseridos aqui pelo JS -->
+                </ol>
+            </div>
+        </section>
+
+        <!-- F) Seção 5 — “Linha do tempo” (Post-it style) -->
+        <section id="retrospectiva" class="mb-16">
+            <h2 class="text-3xl font-bold text-dark-text mb-8 text-center">Linha do Tempo da Nossa Jornada (Post-its)</h2>
+            <div class="relative pl-6">
+                <!-- Linha vertical -->
+                <div class="absolute left-[11px] top-0 bottom-0 w-0.5 bg-water-green"></div>
+
+                <div id="timeline-list">
+                    <!-- Timeline items serão inseridos aqui pelo JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- G) Seção 6 — “Galeria” -->
+        <section id="galeria" class="mb-16">
+            <h2 class="text-3xl font-bold text-dark-text mb-6 text-center">Galeria de Vibes</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="notebook-frame p-4 rounded-lg text-center sketch-card">
+                    <i class="fas fa-pencil-ruler text-5xl text-petrol-blue mb-2"></i>
+                    <p class="text-sm text-gray-600">Seu Traço</p>
+                </div>
+                <div class="notebook-frame p-4 rounded-lg text-center sketch-card">
+                    <i class="fas fa-comment-dots text-5xl text-water-green mb-2"></i>
+                    <p class="text-sm text-gray-600">O Rascunho</p>
+                </div>
+                <div class="notebook-frame p-4 rounded-lg text-center sketch-card">
+                    <i class="fas fa-leaf text-5xl text-peach mb-2"></i>
+                    <p class="text-sm text-gray-600">A Calma</p>
+                </div>
+                <div class="notebook-frame p-4 rounded-lg text-center sketch-card">
+                    <i class="fas fa-sun text-5xl text-yellow-500 mb-2"></i>
+                    <p class="text-sm text-gray-600">A Luz</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- H) Seção 7 — “Mensagem final” -->
+        <section id="mensagem" class="mb-16">
+            <div class="p-8 rounded-lg bg-water-green/20 border-4 border-water-green shadow-xl">
+                <h2 class="text-4xl font-extrabold text-petrol-blue mb-4">Mensagem Especial</h2>
+                <blockquote class="text-xl italic text-dark-text leading-relaxed">
+                    "João, obrigado por ser essa pessoa tranquila, inteligente e gentil. Você tem um brilho próprio, desses que não precisam de barulho pra serem fortes. Sua companhia e seus pensamentos são sempre valiosos. Que a gente continue criando mais momentos assim."
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- I) Seção 8 — Extras Divertidos -->
+        <section id="extras" class="mb-16">
+            <h2 class="text-3xl font-bold text-dark-text mb-6 text-center">Extras e Conquistas!</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Conquistas -->
+                <div class="sketch-card p-5 rounded-lg text-center border-b-4 border-peach">
+                    <i class="fas fa-medal text-4xl text-peach mb-2"></i>
+                    <p class="font-bold text-lg">Conquista: Mais Paciente</p>
+                    <p class="text-sm text-gray-500">A calma em pessoa, sempre.</p>
+                </div>
+
+                <!-- Ranking -->
+                <div class="sketch-card p-5 rounded-lg text-center border-b-4 border-petrol-blue">
+                    <i class="fas fa-ranking-star text-4xl text-petrol-blue mb-2"></i>
+                    <p class="font-bold text-lg">Ranking: Mais Criativo</p>
+                    <p class="text-sm text-gray-500">Sua mente não para de criar.</p>
+                </div>
+
+                <!-- Frase Secreta -->
+                <div class="sketch-card p-5 rounded-lg text-center border-b-4 border-water-green">
+                    <button class="text-white font-bold py-2 px-4 rounded-full bg-water-green hover:bg-petrol-blue transition transform"
+                            onclick="showSecretMessage()"
+                            onmousedown="handleButtonClick(event)">
+                        Frase Secreta 💡
+                    </button>
+                    <p class="text-xs text-gray-500 mt-2">Clique para revelar</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- J) Rodapé -->
+    <footer class="text-center py-8 border-t border-gray-300 mt-12">
+        <p class="text-gray-500 text-sm">Criado especialmente para você ❤️</p>
+        
+    </footer>
+</div>
+
+<!-- Custom Modal for Secret Message (Replaces alert()) -->
+<div id="secret-overlay" class="fixed inset-0 bg-dark-text bg-opacity-75 z-40 hidden" onclick="closeSecretMessage()"></div>
+<div id="secret-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-off-white p-8 rounded-xl shadow-2xl border-4 border-peach max-w-sm w-11/12 z-50 hidden text-center">
+    <h3 class="text-2xl font-bold text-petrol-blue mb-4">A Revelação</h3>
+    <p class="text-xl italic text-dark-text mb-6">
+        "Você é a cor mais suave e forte da aquarela!"
+    </p>
+    <button onclick="closeSecretMessage()" class="bg-water-green hover:bg-petrol-blue text-white font-bold py-2 px-4 rounded-lg transition-all duration-300">
+        Entendi!
+    </button>
+</div>
+
+</body>
+</html>
